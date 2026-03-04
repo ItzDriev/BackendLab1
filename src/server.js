@@ -4,6 +4,7 @@ require("dotenv").config();
 //Imports express and cors
 const express = require("express");
 const cors = require("cors");
+const tasksRoutes = require("./routes/tasks.routes");
 
 //Creates the server instances
 const app = express();
@@ -15,6 +16,7 @@ app.use(cors());
 //Essentially checks if the incoming data is of JSON and
 //parses it to a JS Object that Node.js can read
 app.use(express.json());
+app.use("/api/tasks", tasksRoutes);
 
 //Test route to ensure the server works
 app.get("/api/health", (req, res) => {
