@@ -1,79 +1,79 @@
-//Making in memory storage (Just temporary will be replaced with a real database once I've set it up lul)
-let tasks = [];
-let nextId = 1;
+const Task = require("../models/task.model");
 
-//Get the /api/tasks
-exports.getAllTasks = (req, res) => {
-  res.json(tasks);
+exports.getAllTasks = async (req, res) => {
+  try {
+    const tasks = await Task.getAll();
+    res.json(tasks);
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: "Database error" });
+  }
 };
 
-//Get the /api/tasks/:id
-exports.getTaskById = (req, res) => {
-  const id = Number(req.params.id);
-  const task = tasks.find((t) => t.id === id);
+exports.getTaskById = async (req, res) => {
+  try {
+    const id = Number(req.params.id);
+    const task = await Task.getById(id);
 
-  if (!task) {
-    return res.status(404).json({ wrror: "Task not found" });
+    if (!task) return res.status(404).json({ error: "Task not found" });
+    res.json(task);
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: "Database error" });
   }
-  res.json(task);
 };
 
-//POST /api/tasks
-exports.createTask = (req, res) => {
-  const { title } = req.body;
+exports.createTask = async (req, res) => {
+  try {
+    const { title } = req.body;
 
-  if (!title || typeof title !== "string") {
-    return res
-      .status(400)
-      .json({ error: "A title is required and it msut be a string" });
+    if (!title || typeof title !== "string") {
+      return res.status(400).json({ error: "title is required (string)" });
+    }
+
+    const newTask = await Task.create(title.trim());
+    res.status(201).json(newTask);
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: "Database error" });
   }
-  const newTask = {
-    id: nextId++,
-    title: title.trim(),
-    done: false,
-  };
-
-  tasks.push(newTask);
-  res.status(201).json(newTask);
 };
 
-//PUT /api/tasks/:id
-exports.updateTask = (req, res) => {
-  const id = Number(req.params.id);
-  const task = tasks.find((t) => t.id === id);
+exports.updateTask = async (req, res) => {
+  try {
+    const id = Number(req.params.id);
+    const { title, done } = req.body;
 
-  if (!task) {
-    return res.status(404).json({ error: "Task not found" });
-  }
-
-  const { title, done } = req.body;
-
-  if (title !== undefined) {
-    if (typeof title !== "string") {
+    if (title !== undefined && typeof title !== "string") {
       return res.status(400).json({ error: "title must be a string" });
     }
-    task.title = title.trim();
-  }
-
-  if (done !== undefined) {
-    if (typeof done !== "boolean") {
+    if (done !== undefined && typeof done !== "boolean") {
       return res.status(400).json({ error: "done must be a boolean" });
     }
-    task.done = done;
-  }
 
-  res.json(task);
+    const updated = await Task.update(id, {
+      title: title?.trim(),
+      done,
+    });
+
+    if (!updated) return res.status(404).json({ error: "Task not found" });
+    res.json(updated);
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: "Database error" });
+  }
 };
 
-//DELETE /api/tasks/:id
-exports.deleteTask = (req, res) => {
-  const id = Number(req.params.id);
-  const index = tasks.findIndex((t) => t.id === id);
+exports.deleteTask = async (req, res) => {
+  try {
+    const id = Number(req.params.id);
+    const affected = await Task.remove(id);
 
-  if (index === -1) {
-    return res.status(404).json({ error: "Task not found" });
+    if (affected === 0)
+      return res.status(404).json({ error: "Task not found" });
+    res.status(204).send();
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: "Database error" });
   }
-
-  tasks.splice(index, 1);
-  res.status(204).send();
 };

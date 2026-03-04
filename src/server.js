@@ -16,12 +16,13 @@ app.use(cors());
 //Essentially checks if the incoming data is of JSON and
 //parses it to a JS Object that Node.js can read
 app.use(express.json());
-app.use("/api/tasks", tasksRoutes);
 
 //Test route to ensure the server works
 app.get("/api/health", (req, res) => {
   res.json({ ok: true });
 });
+
+app.use("/api/tasks", tasksRoutes);
 
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
