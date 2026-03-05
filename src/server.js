@@ -1,27 +1,32 @@
-//Reads .env and puts the values into process.env which allows me to access process.env.PORT
 require("dotenv").config();
 
-//Imports express and cors
 const express = require("express");
 const cors = require("cors");
-const tasksRoutes = require("./routes/tasks.routes");
 
-//Creates the server instances
+const tasksRoutes = require("./routes/tasks.routes");
+const authRoutes = require("./routes/auth.routes");
+
 const app = express();
 
-//Enables CORS so that it can be accessed from a browser frontend
-app.use(cors());
+// 1) CORS first
+app.use(
+  cors({
+    origin: ["http://127.0.0.1:5500", "http://localhost:5500"],
+    methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"],
+  }),
+);
 
-//Makes it so that express can read JSON requests
-//Essentially checks if the incoming data is of JSON and
-//parses it to a JS Object that Node.js can read
+// 2) JSON parsing
 app.use(express.json());
 
-//Test route to ensure the server works
+// Health check
 app.get("/api/health", (req, res) => {
   res.json({ ok: true });
 });
 
+// 3) Routes after middleware
+app.use("/api/auth", authRoutes);
 app.use("/api/tasks", tasksRoutes);
 
 const PORT = process.env.PORT || 3000;

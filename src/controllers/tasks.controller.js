@@ -2,7 +2,7 @@ const Task = require("../models/task.model");
 
 exports.getAllTasks = async (req, res) => {
   try {
-    const tasks = await Task.getAll();
+    const tasks = await Task.getAllForUser(req.user.id);
     res.json(tasks);
   } catch (err) {
     console.error(err);
@@ -13,7 +13,7 @@ exports.getAllTasks = async (req, res) => {
 exports.getTaskById = async (req, res) => {
   try {
     const id = Number(req.params.id);
-    const task = await Task.getById(id);
+    const task = await Task.getByIdForUser(req.user.id, id);
 
     if (!task) return res.status(404).json({ error: "Task not found" });
     res.json(task);
@@ -31,7 +31,7 @@ exports.createTask = async (req, res) => {
       return res.status(400).json({ error: "title is required (string)" });
     }
 
-    const newTask = await Task.create(title.trim());
+    const newTask = await Task.createForUser(req.user.id, title.trim());
     res.status(201).json(newTask);
   } catch (err) {
     console.error(err);
@@ -51,7 +51,7 @@ exports.updateTask = async (req, res) => {
       return res.status(400).json({ error: "done must be a boolean" });
     }
 
-    const updated = await Task.update(id, {
+    const updated = await Task.updateForUser(req.user.id, id, {
       title: title?.trim(),
       done,
     });
@@ -67,7 +67,7 @@ exports.updateTask = async (req, res) => {
 exports.deleteTask = async (req, res) => {
   try {
     const id = Number(req.params.id);
-    const affected = await Task.remove(id);
+    const affected = await Task.removeForUser(req.user.id, id);
 
     if (affected === 0)
       return res.status(404).json({ error: "Task not found" });
