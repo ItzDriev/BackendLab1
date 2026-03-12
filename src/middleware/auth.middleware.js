@@ -1,6 +1,6 @@
-const jwt = require("jsonwebtoken");
+import jwt from "jsonwebtoken";
 
-module.exports = function auth(req, res, next) {
+export default function auth(req, res, next) {
   const header = req.headers.authorization; // "Bearer <token>"
 
   if (!header || !header.startsWith("Bearer ")) {
@@ -16,4 +16,4 @@ module.exports = function auth(req, res, next) {
   } catch (err) {
     return res.status(401).json({ error: "Invalid or expired token" });
   }
-};
+}

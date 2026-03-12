@@ -1,6 +1,6 @@
-const Task = require("../models/task.model");
+import * as Task from "../models/task.model.js";
 
-exports.getAllTasks = async (req, res) => {
+export const getAllTasks = async (req, res) => {
   try {
     const tasks = await Task.getAllForUser(req.user.id);
     res.json(tasks);
@@ -10,7 +10,7 @@ exports.getAllTasks = async (req, res) => {
   }
 };
 
-exports.getTaskById = async (req, res) => {
+export const getTaskById = async (req, res) => {
   try {
     const id = Number(req.params.id);
     const task = await Task.getByIdForUser(req.user.id, id);
@@ -23,7 +23,7 @@ exports.getTaskById = async (req, res) => {
   }
 };
 
-exports.createTask = async (req, res) => {
+export const createTask = async (req, res) => {
   try {
     const { title } = req.body;
 
@@ -39,7 +39,7 @@ exports.createTask = async (req, res) => {
   }
 };
 
-exports.updateTask = async (req, res) => {
+export const updateTask = async (req, res) => {
   try {
     const id = Number(req.params.id);
     const { title, done } = req.body;
@@ -64,13 +64,15 @@ exports.updateTask = async (req, res) => {
   }
 };
 
-exports.deleteTask = async (req, res) => {
+export const deleteTask = async (req, res) => {
   try {
     const id = Number(req.params.id);
     const affected = await Task.removeForUser(req.user.id, id);
 
-    if (affected === 0)
+    if (affected === 0) {
       return res.status(404).json({ error: "Task not found" });
+    }
+
     res.status(204).send();
   } catch (err) {
     console.error(err);

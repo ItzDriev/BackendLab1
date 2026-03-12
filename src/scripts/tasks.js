@@ -7,12 +7,22 @@ const logoutBtn = document.getElementById("logoutBtn");
 
 const token = localStorage.getItem("taskToken");
 
-console.log("taskToken:", localStorage.getItem("taskToken"));
-
 // Not logged in? go back
 if (!token) {
   window.location.href = "login.html";
 }
+
+console.log("taskToken:", localStorage.getItem("taskToken"));
+
+function getUsernameFromToken(token) {
+  //Splits the JWT (header.payload.signature) gets the payload and decodes it to normal text
+  const load = JSON.parse(atob(token.split(".")[1]));
+  return load;
+}
+
+const user = getUsernameFromToken(token);
+const name = user.username.charAt(0).toUpperCase() + user.username.slice(1);
+document.getElementById("tasks").textContent = `${name}'s Tasks`;
 
 logoutBtn?.addEventListener("click", () => {
   localStorage.removeItem("taskToken");

@@ -1,14 +1,23 @@
-require("dotenv").config();
+import "dotenv/config";
+import express from "express";
+import cors from "cors";
+import helmet from "helmet";
 
-const express = require("express");
-const cors = require("cors");
-
-const tasksRoutes = require("./routes/tasks.routes");
-const authRoutes = require("./routes/auth.routes");
+import verifyAPIKey from "./middleware/apiKey.middleware.js";
+import tasksRoutes from "./routes/tasks.routes.js";
+import authRoutes from "./routes/auth.routes.js";
 
 const app = express();
 
-// 1) CORS first
+app.disable("x-powered-by");
+app.use(helmet());
+
+app.get("/api/protected", verifyAPIKey, (req, res) => {
+  res.json({
+    message: "You accessed a protected route with a valid API key",
+  });
+});
+
 app.use(
   cors({
     origin: ["http://127.0.0.1:5500", "http://localhost:5500"],
@@ -17,15 +26,12 @@ app.use(
   }),
 );
 
-// 2) JSON parsing
 app.use(express.json());
 
-// Health check
 app.get("/api/health", (req, res) => {
   res.json({ ok: true });
 });
 
-// 3) Routes after middleware
 app.use("/api/auth", authRoutes);
 app.use("/api/tasks", tasksRoutes);
 
