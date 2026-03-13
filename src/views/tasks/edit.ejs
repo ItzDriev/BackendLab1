@@ -2,15 +2,118 @@
 <html>
   <head>
     <title><%= title %></title>
+        <title><%= title %></title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        height: 70vh;
+        width: 100vw;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        background-color: #191c2b;
+        color: white;
+      }
+
+      div {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 4rem;
+        background-color: #23283d;
+        border: 2px solid white;
+        border-radius: 1rem;
+        color: white;
+      }
+
+      form {
+        display: flex;
+        flex-direction: column;
+        gap: 0.6rem;
+        margin-top: 1rem;
+        width: 200px;
+      }
+
+      input[type="text"] {
+        padding: 0.5rem;
+        border-radius: 0.5rem;
+        border: 2px solid white;
+        background-color: #23283d;
+        color: white;
+      }
+
+      input[type="text"]:focus {
+        outline: none;
+        border-color: #6ea8ff;
+      }
+
+      label {
+        font-size: 0.9rem;
+      }
+
+      button {
+        padding: 0.5rem 1rem;
+        border: 2px solid white;
+        border-radius: 1rem;
+        background-color: #23283d;
+        color: white;
+        cursor: pointer;
+        margin-top: 0.5rem;
+      }
+
+      button:hover {
+        background-color: #333b58;
+      }
+
+      #back {
+        padding: 0.5rem 1rem;
+        border: 2px solid white;
+        border-radius: 1rem;
+        background-color: #23283d;
+        margin-top: 1rem;
+      }
+
+      #back a {
+        text-decoration: none;
+        color: white;
+      }
+
+      #back:hover {
+        background-color: #333b58;
+      }
+
+      #done {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0;
+}
+
+input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: #6ea8ff;
+  cursor: pointer;
+}
+    </style>
   </head>
   <body>
-    <h1>Edit Task</h1>
+
+    <div>
+      <h1>Edit Task</h1>
 
     <form action="/tasks/<%= task.id %>/edit" method="POST">
       <label>Title:</label>
       <input type="text" name="title" value="<%= task.title %>" required>
 
-      <label>
+      <label id="done">
         <input type="checkbox" name="done" <%= task.done ? "checked" : "" %>>
         Done
       </label>
@@ -18,6 +121,8 @@
       <button type="submit">Save</button>
     </form>
 
-    <p><a href="/tasks">Back</a></p>
+    <p id="back"><a href="/tasks">Back</a></p>
+    </div>
+    
   </body>
 </html>

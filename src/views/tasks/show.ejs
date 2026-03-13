@@ -2,13 +2,119 @@
 <html>
   <head>
     <title><%= title %></title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        min-height: 100vh;
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background-color: #191c2b;
+        font-family: Arial, sans-serif;
+        color: white;
+      }
+
+      .card {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+        width: 360px;
+        padding: 2rem;
+        background-color: #23283d;
+        border: 2px solid white;
+        border-radius: 1rem;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+      }
+
+      h1 {
+        width: 100%;
+        text-align: center;
+        font-size: 2rem;
+        padding-bottom: 0.75rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+      }
+
+      .info {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 0.8rem;
+      }
+
+      .row {
+        background-color: #2c324a;
+        padding: 0.9rem 1rem;
+        border-radius: 0.75rem;
+        width: 100%;
+      }
+
+      .label {
+        font-size: 0.85rem;
+        opacity: 0.8;
+        margin-bottom: 0.3rem;
+      }
+
+      .value {
+        font-size: 1rem;
+        font-weight: bold;
+      }
+
+      .status {
+        display: inline-block;
+        padding: 0.35rem 0.8rem;
+        border-radius: 999px;
+        border: 1px solid white;
+        font-size: 0.9rem;
+        font-weight: bold;
+      }
+
+      .back {
+        align-self: center;
+        margin-top: 0.5rem;
+        padding: 0.6rem 1.2rem;
+        border: 2px solid white;
+        border-radius: 1rem;
+        background-color: #23283d;
+        transition: 0.2s ease;
+      }
+
+      .back a {
+        text-decoration: none;
+        color: white;
+        display: block;
+      }
+
+      .back:hover {
+        background-color: #333b58;
+      }
+    </style>
   </head>
   <body>
-    <h1>Task #<%= task.id %></h1>
+    <div class="card">
+      <h1>Task #<%= task.id %></h1>
 
-    <p><strong>Title:</strong> <%= task.title %></p>
-    <p><strong>Done:</strong> <%= task.done ? "Yes" : "No" %></p>
+      <div class="info">
+        <div class="row">
+          <div class="label">Title</div>
+          <div class="value"><%= task.title %></div>
+        </div>
 
-    <p><a href="/tasks">Back</a></p>
+        <div class="row">
+          <div class="label">Done?</div>
+          <div class="value">
+            <span class="status"><%= task.done ? "Done" : "Not Done" %></span>
+          </div>
+        </div>
+      </div>
+
+      <p class="back"><a href="/tasks">Back</a></p>
+    </div>
   </body>
 </html>

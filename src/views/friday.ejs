@@ -2,48 +2,156 @@
 <html>
   <head>
     <title><%= title %></title>
+
     <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
       body {
-        font-family: Arial, sans-serif;
-        margin: 2rem;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 1.2rem;
+        background: #191c2b;
+        color: white;
+        font-family: Arial, Helvetica, sans-serif;
+      }
+
+      body.friday-bg {
+        background-image: url("/images/friday.gif");
+        background-size: cover;
+        background-repeat: no-repeat;
+        background-position: center;
+      }
+
+      .card {
+        background: #23283d;
+        border: 2px solid white;
+        border-radius: 1rem;
+        padding: 2rem 3rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1rem;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+      }
+
+      .card.friday-card {
+        background-image: url("/images/jim.gif");
+        background-repeat: no-repeat;
+        background-size: cover;
+        background-position: center;
+      }
+
+      h1 {
+        margin-bottom: 0.5rem;
+      }
+
+      .info {
+        text-align: center;
+        line-height: 1.6;
+      }
+
+      form {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        align-items: center;
+        margin-top: 0.5rem;
+      }
+
+      input {
+        padding: 0.4rem;
+        border-radius: 0.5rem;
+        border: 2px solid white;
+        background: #23283d;
+        color: white;
+      }
+
+      button {
+        padding: 0.4rem 0.9rem;
+        border-radius: 1rem;
+        border: 2px solid white;
+        background: #23283d;
+        color: white;
+        cursor: pointer;
+      }
+
+      button:hover {
+        background: #333b58;
       }
 
       .friday-party {
-        margin-top: 2rem;
-        padding: 1rem;
+        margin-top: 1rem;
+        padding: 1rem 1.5rem;
         background: hotpink;
-        color: white;
-        font-size: 2rem;
+        border-radius: 1rem;
+        font-size: 1.6rem;
         text-align: center;
         animation: spin 2s linear infinite;
       }
 
       @keyframes spin {
-        0% { transform: rotate(0deg); }
-        100% { transform: rotate(360deg); }
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+
+      .back {
+        margin-top: 0.5rem;
+        padding: 0.4rem 1rem;
+        border-radius: 1rem;
+        border: 2px solid white;
+        background: #23283d;
+      }
+
+      .back a {
+        text-decoration: none;
+        color: white;
+      }
+
+      .back:hover {
+        background: #333b58;
+      }
+
+      #date {
+        cursor: pointer;
       }
     </style>
   </head>
-  <body>
-    <h1>Friday checker</h1>
 
-    <p>Date: <strong><%= formattedDate %></strong></p>
-    <p>Weekday: <strong><%= weekday %></strong></p>
+  <body class="<%= isFriday ? 'friday-bg' : '' %>">
+    <div class="card <%= isFriday ? 'friday-card' : '' %>">
+      <h1>Friday Checker</h1>
 
-    <form method="GET" action="/friday">
-      <label for="date">Test a date:</label>
-      <input type="date" id="date" name="date" value="<%= inputDate || '' %>">
-      <button type="submit">Check</button>
-    </form>
-
-    <% if (isFriday) { %>
-      <div class="friday-party">
-        🎉 IT'S FRIDAY!!! 🕺🔥🍕🎶
+      <div class="info">
+        <p>Date: <strong><%= formattedDate %></strong></p>
+        <p>Weekday: <strong><%= weekday %></strong></p>
       </div>
-    <% } else { %>
-      <p>Sadly, it is not Friday.</p>
-    <% } %>
 
-    <p><a href="/">Back to home</a></p>
+      <form method="GET" action="/friday">
+        <label for="date">Test a date</label>
+        <input type="date" id="date" name="date" value="<%= inputDate || '' %>">
+        <button type="submit">Check</button>
+      </form>
+
+      <% if (isFriday) { %>
+        <div class="friday-party">
+          🕺 WOHOOOO FRIDAY YYAYAYAYA 🕺
+        </div>
+      <% } else { %>
+        <p>Sadly, it is not Friday.</p>
+      <% } %>
+
+      <p class="back"><a href="/">Back to home</a></p>
+    </div>
   </body>
 </html>

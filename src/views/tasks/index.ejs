@@ -2,17 +2,119 @@
 <html>
   <head>
     <title><%= title %></title>
+
+    <style>
+      *{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+      }
+
+      body{
+        min-height:100vh;
+        width:100%;
+        display:flex;
+        flex-direction:column;
+        align-items:center;
+        justify-content:center;
+        gap:1rem;
+        background-color:#191c2b;
+        color:white;
+        font-family:Arial, Helvetica, sans-serif;
+      }
+
+      h1{
+        margin-bottom:0.5rem;
+      }
+
+      #create{
+        padding:0.6rem 1.2rem;
+        border:2px solid white;
+        border-radius:1rem;
+        cursor:pointer;
+        background-color:#23283d;
+      }
+
+      #create a{
+        text-decoration:none;
+        color:white;
+      }
+
+      #create:hover{
+        background-color:#333b58;
+      }
+
+      table{
+  border-collapse:separate;
+  border-spacing:0;
+  border:2px solid white;
+  border-radius:0.5rem;
+  background-color:#23283d;
+  overflow:hidden;
+  min-width: 500px;
+}
+
+      th{
+        background-color:#2c324a;
+        padding:12px;
+      }
+
+      td{
+        padding:12px;
+        text-align:center;
+        border-top:1px solid rgba(255,255,255,0.2);
+      }
+
+      tr:hover{
+        background-color:#2f3550;
+      }
+
+      #action{
+        text-decoration:none;
+        color:#ffcfcf;
+        margin-right:8px;
+      }
+
+      #action:hover{
+        color:red;
+        text-decoration:underline;
+      }
+
+      button{
+        cursor:pointer;
+        padding:4px 8px;
+        border:2px solid white;
+        background-color:red;
+        color:white;
+        font-weight:bold;
+        border-radius:0.5rem;
+      }
+
+      button:hover{
+        background-color:rgb(235,90,90);
+      }
+
+      .flash{
+        padding:0.6rem 1rem;
+        border-radius:0.5rem;
+        border:1px solid white;
+        background:#2c324a;
+      }
+
+    </style>
   </head>
+
   <body>
+
     <h1>All Tasks</h1>
 
     <% if (flash) { %>
-      <p><%= flash.message %></p>
+      <p class="flash"><%= flash.message %></p>
     <% } %>
 
-    <p><a href="/tasks/new">Create new task</a></p>
+    <p id="create"><a href="/tasks/new">Create new task</a></p>
 
-    <table border="1" cellpadding="8">
+    <table>
       <tr>
         <th>ID</th>
         <th>Title</th>
@@ -26,8 +128,9 @@
           <td><%= task.title %></td>
           <td><%= task.done ? "Yes" : "No" %></td>
           <td>
-            <a href="/tasks/<%= task.id %>">View</a>
-            <a href="/tasks/<%= task.id %>/edit">Edit</a>
+            <a href="/tasks/<%= task.id %>" id="action">View</a>
+            <a href="/tasks/<%= task.id %>/edit" id="action">Edit</a>
+
             <form action="/tasks/<%= task.id %>/delete" method="POST" style="display:inline;">
               <button type="submit">Delete</button>
             </form>
@@ -36,6 +139,7 @@
       <% }) %>
     </table>
 
-    <p><a href="/">Back to home</a></p>
+    <p id="create"><a href="/">Back to home</a></p>
+
   </body>
 </html>
