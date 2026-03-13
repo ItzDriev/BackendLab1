@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= title %></title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 2rem;
+      }
+
+      .friday-party {
+        margin-top: 2rem;
+        padding: 1rem;
+        background: hotpink;
+        color: white;
+        font-size: 2rem;
+        text-align: center;
+        animation: spin 2s linear infinite;
+      }
+
+      @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Friday checker</h1>
+
+    <p>Date: <strong><%= formattedDate %></strong></p>
+    <p>Weekday: <strong><%= weekday %></strong></p>
+
+    <form method="GET" action="/friday">
+      <label for="date">Test a date:</label>
+      <input type="date" id="date" name="date" value="<%= inputDate || '' %>">
+      <button type="submit">Check</button>
+    </form>
+
+    <% if (isFriday) { %>
+      <div class="friday-party">
+        🎉 IT'S FRIDAY!!! 🕺🔥🍕🎶
+      </div>
+    <% } else { %>
+      <p>Sadly, it is not Friday.</p>
+    <% } %>
+
+    <p><a href="/">Back to home</a></p>
+  </body>
+</html>

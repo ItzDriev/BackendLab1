@@ -7,8 +7,7 @@
     <link rel="stylesheet" href="/src/css/tasks.css" />
   </head>
   <body>
-
-      <section id="taskListSection">
+    <section id="taskListSection">
       <h1 id="tasks">Tasks</h1>
       <ul id="list"></ul>
     </section>
@@ -17,13 +16,22 @@
       <form id="form">
         <div>
           <input id="title" placeholder="New task..." />
-          <button id="addBtn type="submit">Add</button>
+          <button id="addBtn" type="submit">Add</button>
         </div>
       </form>
+
+      <div>
+        <h2>JWT Test</h2>
+        <button id="jwtTestBtn" type="button">
+          Test JWT's Protected Route
+        </button>
+        <pre id="jwtOutput"></pre>
+      </div>
 
       <button id="logoutBtn" type="button">Logout</button>
     </section>
 
     <script src="/src/scripts/tasks.js"></script>
+    <script src="/src/scripts/jwt-test.js"></script>
   </body>
 </html>

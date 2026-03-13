@@ -12,6 +12,10 @@ body {
   color: white;
 }
 
+#jwtTestBtn {
+  padding: 10px;
+}
+
 #taskListSection {
   display: flex;
   flex-direction: column;
